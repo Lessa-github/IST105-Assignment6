@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment #6 - Data Input</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+            width: 100%;
+            max-width: 600px;
+        }
+        button {
+            background-color: #17a2b8;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #138496;
+        }
+        h1 {
+            text-align: center;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Data Management Application</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Process Data</button>
+        </form>
+        {% if error %}
+            <p style="color:red; margin-top:15px;"><strong>{{ error }}</strong></p>
+        {% endif %}
+        <a href="{% url 'list_entries' %}">View Saved Entries</a>
+    </div>
+</body>
+</html>
